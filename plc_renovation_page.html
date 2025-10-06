@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renovation & Redevelopment - Private Luxury Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            color: #2c2c2c;
+            line-height: 1.8;
+            background: #faf8f5;
+        }
+
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=90') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            opacity: 0.95;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a961, transparent);
+            margin: 30px auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .intro-section h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: #2c2c2c;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .intro-section p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.9;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 80px 0;
+        }
+
+        .service-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 2px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            color: #c9a961;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #2c2c2c;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .why-choose {
+            background: white;
+            padding: 80px 40px;
+            margin: 80px 0;
+            border-radius: 2px;
+        }
+
+        .why-choose h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 60px;
+            color: #2c2c2c;
+            letter-spacing: 1px;
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .benefit-icon {
+            color: #c9a961;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-content h4 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #2c2c2c;
+        }
+
+        .benefit-content p {
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        .process-section {
+            text-align: center;
+            margin: 80px 0;
+        }
+
+        .process-section h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 60px;
+            color: #2c2c2c;
+            letter-spacing: 1px;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .step {
+            position: relative;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 2px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #c9a961;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin: 0 auto 25px;
+        }
+
+        .step h4 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #2c2c2c;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #2c2c2c 0%, #4a4a4a 100%);
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+            margin: 80px 0 0 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: #c9a961;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            border: 2px solid #c9a961;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            border-color: #c9a961;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(201,169,97,0.3);
+        }
+
+        .testimonial {
+            background: #f5f3f0;
+            padding: 60px 40px;
+            margin: 80px 0;
+            text-align: center;
+            border-left: 4px solid #c9a961;
+        }
+
+        .testimonial p {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #2c2c2c;
+            max-width: 900px;
+            margin: 0 auto 25px;
+            line-height: 1.9;
+        }
+
+        .testimonial cite {
+            font-size: 1.1rem;
+            color: #666;
+            font-style: normal;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .intro-section h2,
+            .why-choose h2,
+            .process-section h2,
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 50px 20px;
+            }
+
+            .services-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Renovation & Redevelopment</h1>
+            <div class="divider"></div>
+            <p>Transforming Portuguese properties into extraordinary homes</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="intro-section">
+            <h2>Unlock Your Property's Full Potential</h2>
+            <p>With over 15 years of experience building, buying, and renovating properties across Portugal, we understand every nuance of transforming a property into something truly exceptional. Our renovation and redevelopment service brings the same personal touch and expertise you've come to trust from Private Luxury Collection.</p>
+            <p>Whether you're looking to breathe new life into a traditional Portuguese home, modernize an investment property, or create your dream residence from the ground up, we guide you through every step with the care and attention your project deserves.</p>
+        </section>
+
+        <section class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏗️</div>
+                <h3>Full Renovations</h3>
+                <p>Complete property transformations from concept to completion. We handle everything from structural changes to the finest finishing touches, ensuring your vision becomes reality.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Property Modernization</h3>
+                <p>Update and enhance existing properties with modern amenities, energy-efficient systems, and contemporary design while preserving authentic Portuguese character.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏡</div>
+                <h3>New Builds</h3>
+                <p>From securing the perfect plot to handing over the keys, we oversee the entire development process, creating bespoke luxury homes tailored to your lifestyle.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📐</div>
+                <h3>Project Management</h3>
+                <p>Expert coordination of architects, contractors, and specialists. We navigate building codes, permits, and regulations so you don't have to worry about the complexities.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💎</div>
+                <h3>Investment Optimization</h3>
+                <p>Strategic renovations designed to maximize property value and rental potential. Perfect for investors looking to enhance their Portuguese property portfolio.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Design Consultation</h3>
+                <p>Personalized design guidance that respects your vision while incorporating local materials, craftsmanship, and the timeless beauty of Portuguese architecture.</p>
+            </div>
+        </section>
+
+        <section class="why-choose">
+            <h2>Why Choose Us</h2>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h4>Deep Local Knowledge</h4>
+                        <p>Four generations of family experience in Portugal means we know the best contractors, suppliers, and local specialists.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h4>Personal Investment</h4>
+                        <p>We've renovated and built our own homes here. We understand the process intimately because we've lived it ourselves.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h4>Transparent Communication</h4>
+                        <p>Regular updates, honest advice, and clear timelines. We remove the unknowns and keep you informed every step of the way.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h4>Budget Conscious</h4>
+                        <p>We maximize value without compromising quality, leveraging our relationships and expertise to save you time and money.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h4>Turnkey Solutions</h4>
+                        <p>From initial consultation to final walkthrough, we handle everything so you can focus on enjoying the process and the result.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h4>Quality Craftsmanship</h4>
+                        <p>We work exclusively with trusted professionals who share our commitment to excellence and attention to detail.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="process-section">
+            <h2>Our Process</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Discovery</h4>
+                    <p>We listen to your vision, assess your property, and discuss possibilities, timelines, and budget considerations.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Design & Planning</h4>
+                    <p>Detailed plans, permits, and design specifications are prepared with your input and our expertise guiding the way.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Execution</h4>
+                    <p>Our trusted team brings the plans to life with meticulous attention to quality, timing, and your peace of mind.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Completion</h4>
+                    <p>Final walkthrough, quality checks, and handover of your transformed property, ready to enjoy for years to come.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonial">
+            <p>"We decided to build two new properties in Vale do Lobo. Having worked with Private Luxury Collection before, it was natural we consulted with them once more. Their expertise made the entire development process simple and effortless."</p>
+            <cite>— Sergio G., Property Developer, Central Algarve</cite>
+        </section>
+    </div>
+
+    <section class="cta-section">
+        <h2>Ready to Transform Your Property?</h2>
+        <div class="divider"></div>
+        <p>Let's discuss how we can help you create something extraordinary. Whether you have a clear vision or need guidance exploring possibilities, we're here to help.</p>
+        <a href="#contact" class="cta-button">START YOUR PROJECT</a>
+    </section>
+</body>
+</html>
